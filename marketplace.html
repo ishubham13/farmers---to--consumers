@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace | AgriDirect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="page-body">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="ri-leaf-fill"></i> AgriDirect
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                <li><a href="index.html#how-it-works" data-i18n="nav_how">How It Works</a></li>
+                <li><a href="marketplace.html" style="color: var(--primary)" data-i18n="nav_market">Marketplace</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="user-location" style="display: flex; align-items: center; gap: 0.3rem; color: var(--primary-dark); font-weight: 600; font-size: 0.95rem; margin-right: 1rem; background: #e8f5e9; padding: 0.4rem 0.8rem; border-radius: 50px;">
+                    <i class="ri-map-pin-2-fill"></i> <span id="user-location-text">Mumbai, MH</span>
+                </div>
+                <select id="lang-toggle" class="lang-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+                <a href="login.html" class="btn btn-outline" data-i18n="nav_login">Login</a>
+                <a href="cart.html" class="btn btn-primary cart-btn">
+                    <i class="ri-shopping-cart-2-line"></i> <span data-i18n="nav_cart">Cart</span> <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Marketplace Section -->
+    <section class="marketplace page-content">
+        <div class="section-header">
+            <h2 data-i18n="market_title">Fresh from the Farm</h2>
+            <p data-i18n="market_sub">Explore seasonal produce directly from local growers.</p>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all" data-i18n="filter_all">All</button>
+            <button class="filter-btn" data-filter="vegetables" data-i18n="filter_veg">Vegetables</button>
+            <button class="filter-btn" data-filter="fruits" data-i18n="filter_fruit">Fruits</button>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+            <!-- Products will be dynamically injected here -->
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <img src="" id="modal-farmer-img" class="farmer-avatar-lg" alt="">
+                <h3 id="modal-farmer-name">Contact Farmer</h3>
+            </div>
+            <div class="modal-body">
+                <div class="chat-area">
+                    <div class="chat-bubble received">
+                        Hi! I grew this fresh produce. How can I help you?
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" placeholder="Type your message..." class="chat-input">
+                    <button class="btn btn-primary btn-icon"><i class="ri-send-plane-fill"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Item added to cart!</div>
+
+    <script src="app.js"></script>
+</body>
+</html>

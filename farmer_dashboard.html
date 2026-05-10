@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard | AgriDirect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-section { display: none; }
+        .dashboard-section.active { display: block; animation: fadeIn 0.3s ease; }
+        
+        .produce-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+        .produce-card { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
+        .produce-card img { width: 100%; height: 140px; object-fit: cover; }
+        .produce-card-info { padding: 1rem; }
+        .produce-card-title { font-weight: 600; font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .produce-card-price { color: var(--primary); font-weight: 700; }
+        .produce-card-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        
+        .image-upload-wrapper { border: 2px dashed var(--border); border-radius: 12px; padding: 2rem; text-align: center; cursor: pointer; transition: var(--transition); background: #fafafa; }
+        .image-upload-wrapper:hover { border-color: var(--primary); background: #f0fdf4; }
+        .image-preview { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; display: none; margin-top: 1rem; }
+    </style>
+</head>
+<body class="dashboard-body bg-light">
+    <!-- Navbar -->
+    <nav class="navbar dashboard-nav">
+        <div class="nav-container" style="max-width: 1400px;">
+            <a href="index.html" class="logo">
+                <i class="ri-leaf-fill"></i> AgriDirect <span style="font-size: 1rem; font-weight: 500; color: #666; margin-left: 10px;">| Farmer Portal</span>
+            </a>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline" style="border:none;">Logout</a>
+                <div class="farmer-profile-nav">
+                    <img src="assets/farmer_avatar.png" alt="Profile">
+                    <span>Ramesh Singh</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-menu" id="sidebar-menu">
+                <li class="active"><a href="#" data-target="overview-section"><i class="ri-dashboard-line"></i> Overview</a></li>
+                <li><a href="#" data-target="produce-section"><i class="ri-plant-line"></i> My Produce</a></li>
+                <li><a href="#" data-target="analytics-section"><i class="ri-bar-chart-box-line"></i> Analytics</a></li>
+                <li><a href="#"><i class="ri-message-3-line"></i> Messages <span class="badge-sm">3</span></a></li>
+                <li><a href="#"><i class="ri-settings-4-line"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <h2>Welcome back, Ramesh!</h2>
+                <p>Here's what's happening with your farm today.</p>
+            </div>
+
+            <!-- OVERVIEW SECTION -->
+            <div id="overview-section" class="dashboard-section active">
+                <div class="dash-stats">
+                    <div class="dash-stat-card">
+                        <div class="stat-icon" style="background: #e0f2f1; color: #00897b;"><i class="ri-money-dollar-circle-line"></i></div>
+                        <div class="stat-info">
+                            <p>Total Revenue</p>
+                            <h3>₹1,24,500</h3>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div class="stat-icon" style="background: #ffebee; color: #e53935;"><i class="ri-seedling-line"></i></div>
+                        <div class="stat-info">
+                            <p>Total Investment</p>
+                            <h3>₹32,000</h3>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div class="stat-icon" style="background: #e8f5e9; color: #43a047;"><i class="ri-line-chart-line"></i></div>
+                        <div class="stat-info">
+                            <p>Net Profit</p>
+                            <h3>₹92,500</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-grid">
+                    <div class="dash-card">
+                        <h3>Recent Orders</h3>
+                        <p style="color:var(--text-muted);">No new orders today.</p>
+                    </div>
+                    <div class="dash-card">
+                        <h3>Quick Actions</h3>
+                        <button class="btn btn-primary btn-full" style="margin-bottom: 1rem;" onclick="document.querySelector('[data-target=\'produce-section\']').click()">+ Add New Produce</button>
+                        <button class="btn btn-outline btn-full" onclick="document.querySelector('[data-target=\'analytics-section\']').click()">View Analytics</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY PRODUCE SECTION -->
+            <div id="produce-section" class="dashboard-section">
+                <div class="dash-grid" style="grid-template-columns: 2fr 1.2fr;">
+                    <div class="dash-card">
+                        <h3>Active Listings</h3>
+                        <div class="produce-grid">
+                            <div class="produce-card">
+                                <img src="assets/tomatoes.png" alt="Tomatoes">
+                                <div class="produce-card-info">
+                                    <div class="produce-card-title">Organic Red Tomatoes</div>
+                                    <div class="produce-card-price">₹45.00 / kg</div>
+                                    <div class="produce-card-actions">
+                                        <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size:0.8rem; width:100%;">Edit</button>
+                                        <button class="btn" style="padding: 0.3rem 0.6rem; font-size:0.8rem; background:#fee2e2; color:#ef4444; width:100%;">Unlist</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-card form-card">
+                        <h3>List New Produce</h3>
+                        <form class="add-produce-form" onsubmit="event.preventDefault(); alert('Product listed successfully!');">
+                            <div class="form-group">
+                                <label>Product Name</label>
+                                <input type="text" placeholder="e.g. Heirloom Tomatoes" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Price (₹)</label>
+                                    <input type="number" step="0.01" placeholder="e.g. 45.00" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit</label>
+                                    <select required style="width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 8px;">
+                                        <option value="kg">Per kg</option>
+                                        <option value="bunch">Per bunch</option>
+                                        <option value="box">Per box</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Investment per Acre (₹)</label>
+                                <input type="number" placeholder="e.g. 32000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Fertilizer Used</label>
+                                <input type="text" placeholder="e.g. 100% Organic Compost" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Upload Produce Image</label>
+                                <div class="image-upload-wrapper" id="upload-wrapper" onclick="document.getElementById('produce-image').click()">
+                                    <i class="ri-upload-cloud-2-line" style="font-size: 2rem; color: var(--primary);"></i>
+                                    <p>Click or drag image here to upload</p>
+                                    <input type="file" id="produce-image" accept="image/*" style="display: none;" required>
+                                    <img id="image-preview" class="image-preview" alt="Preview">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full" style="margin-top: 1rem;">Add to Marketplace</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALYTICS SECTION -->
+            <div id="analytics-section" class="dashboard-section">
+                <div class="dash-card chart-card" style="height: 500px;">
+                    <h3>Financial Overview (Investment vs Profit)</h3>
+                    <div class="chart-container" style="height: 400px;">
+                        <canvas id="financeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navigation Logic ---
+            const menuLinks = document.querySelectorAll('.sidebar-menu a[data-target]');
+            const sections = document.querySelectorAll('.dashboard-section');
+
+            menuLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Update active nav
+                    document.querySelectorAll('.sidebar-menu li').forEach(li => li.classList.remove('active'));
+                    link.parentElement.classList.add('active');
+
+                    // Show target section
+                    const targetId = link.getAttribute('data-target');
+                    sections.forEach(sec => sec.classList.remove('active'));
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // --- Image Upload Preview Logic ---
+            const imageInput = document.getElementById('produce-image');
+            const imagePreview = document.getElementById('image-preview');
+            const uploadWrapper = document.getElementById('upload-wrapper');
+
+            imageInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                        // Hide the icon and text
+                        uploadWrapper.querySelector('i').style.display = 'none';
+                        uploadWrapper.querySelector('p').style.display = 'none';
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // --- Chart.js Logic ---
+            const ctx = document.getElementById('financeChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [
+                        {
+                            label: 'Investment (₹)',
+                            data: [25000, 32000, 40000, 20000, 35000, 60000],
+                            backgroundColor: 'rgba(229, 57, 53, 0.7)',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Profit (₹)',
+                            data: [40000, 55000, 75000, 45000, 90000, 125000],
+                            backgroundColor: 'rgba(67, 160, 71, 0.8)',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#eee' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

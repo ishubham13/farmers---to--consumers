@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Portal Login | AgriDirect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <!-- Navbar -->
+    <nav class="navbar auth-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="ri-leaf-fill"></i> AgriDirect <span style="font-size: 1rem; font-weight: 500; color: #666; margin-left: 10px;">| Farmer Portal</span>
+            </a>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <select id="lang-toggle" class="lang-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+                <a href="login.html" class="back-link"><i class="ri-arrow-left-line"></i> Consumer Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-image" style="background: url('assets/hero_bg.png') center/cover no-repeat;">
+            <div class="auth-overlay">
+                <h2>Grow Your Business.</h2>
+                <p>Access your dashboard to manage produce, track analytics, and connect directly with consumers.</p>
+            </div>
+        </div>
+        <div class="auth-form-container">
+            <div class="auth-form-box">
+                <h2 data-i18n="nav_login">Farmer Login</h2>
+                <p class="auth-subtitle">Welcome back to your farm's digital hub</p>
+                
+                <form class="auth-form" action="farmer_dashboard.html">
+                    <div class="form-group">
+                        <label for="farmer-id">Farmer ID or Email</label>
+                        <input type="text" id="farmer-id" placeholder="F-12345 or you@farm.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-pass">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Access Dashboard</button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+                
+                <p class="auth-footer">Want to sell your produce? <a href="#">Apply as a Farmer</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
